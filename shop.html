@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Appointed | Faith in Every Season</title>
+  <meta name="description" content="Shop Appointed faith-based activewear and accessories.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <span class="text-gold"><svg width="24" height="32" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="0" width="48" height="4" rx="2" fill="currentColor"/><rect x="8" y="76" width="48" height="4" rx="2" fill="currentColor"/><path d="M12 4 L12 24 Q12 32 20 36 L28 40 L20 44 Q12 48 12 56 L12 76 L52 76 L52 56 Q52 48 44 44 L36 40 L44 36 Q52 32 52 24 L52 4 Z" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="32" y1="32" x2="32" y2="48" stroke="currentColor" stroke-width="2"/><line x1="26" y1="40" x2="38" y2="40" stroke="currentColor" stroke-width="2"/><path d="M20 10 Q26 18 32 22 Q38 18 44 10 Z" fill="currentColor" opacity="0.3"/><path d="M20 70 L44 70 Q38 62 32 58 Q26 62 20 70 Z" fill="currentColor" opacity="0.3"/></svg></span>
+        <span>APPOINTED</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" style="color:var(--gold)">Shop</a>
+      </div>
+      <div class="cart-btn-wrapper">
+        <button class="btn btn-outline btn-sm" onclick="openCart()">🛒 Cart <span class="cart-count-badge" style="display:none">0</span></button>
+      </div>
+      <button class="nav-mobile-toggle">☰</button>
+    </div>
+  </nav>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+
+    <!-- Cart View -->
+    <div class="cart-body" id="cart-view">
+      <div id="cart-items">
+        <div class="cart-empty"><div class="emoji">🛒</div><p>Your cart is empty</p><button class="btn btn-outline btn-sm" style="margin-top:16px" onclick="closeCart()">Continue Shopping</button></div>
+      </div>
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-totals">
+        <div class="cart-total-row"><span style="color:var(--muted)">Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="cart-total-row"><span style="color:var(--muted)">Shipping</span><span style="color:var(--muted)">Calculated at checkout</span></div>
+        <div class="cart-total-row total"><span>Total</span><span class="amount" id="cart-total">$0.00</span></div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="showCheckoutView()">💳 Proceed to Checkout</button>
+    </div>
+
+    <!-- Checkout View -->
+    <div class="cart-body checkout-form" id="checkout-view">
+      <button class="checkout-back" onclick="showCartView()">← Back to cart</button>
+      <form id="checkout-form">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your full name" required>
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required>
+        <label>Shipping Address</label>
+        <input type="text" placeholder="Street address" required>
+        <div class="checkout-row" style="margin-top:8px">
+          <input type="text" placeholder="City" required>
+          <input type="text" placeholder="Zip Code" required>
+        </div>
+        <div style="border-top:1px solid var(--border);margin:20px 0"></div>
+        <label>Card Number</label>
+        <input type="text" placeholder="1234 5678 9012 3456" required>
+        <div class="checkout-row" style="margin-top:8px">
+          <input type="text" placeholder="MM/YY" required>
+          <input type="text" placeholder="CVC" required>
+        </div>
+        <div class="checkout-secure">🔒 Secure checkout - your payment is protected</div>
+        <div style="border-top:1px solid var(--border);margin:20px 0"></div>
+        <div class="cart-total-row total" style="display:flex;justify-content:space-between;font-size:18px;font-weight:600"><span>Total</span><span class="text-gold" id="checkout-total">$0.00</span></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:16px" id="checkout-btn-total">Place Order</button>
+      </form>
+    </div>
+
+    <!-- Success View -->
+    <div class="cart-body" id="success-view" style="display:none;text-align:center;padding-top:80px">
+      <div style="font-size:48px;margin-bottom:16px">✨</div>
+      <h3 style="font-family:var(--font-serif);font-size:24px;color:var(--gold);margin-bottom:8px">You're Appointed!</h3>
+      <p style="color:var(--muted);margin-bottom:24px">Thank you for your order. We'll send you a confirmation email with tracking details.</p>
+      <p style="font-size:12px;color:var(--muted);font-style:italic;font-family:var(--font-serif);margin-bottom:32px">"Faith in Every Season"</p>
+      <button class="btn btn-outline" onclick="showCartView();closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Shop Header -->
+  <section class="shop-header">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:16px" class="animate-fade-up">
+        <svg width="40" height="48" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="0" width="48" height="4" rx="2" fill="currentColor"/><rect x="8" y="76" width="48" height="4" rx="2" fill="currentColor"/><path d="M12 4 L12 24 Q12 32 20 36 L28 40 L20 44 Q12 48 12 56 L12 76 L52 76 L52 56 Q52 48 44 44 L36 40 L44 36 Q52 32 52 24 L52 4 Z" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="32" y1="32" x2="32" y2="48" stroke="currentColor" stroke-width="2"/><line x1="26" y1="40" x2="38" y2="40" stroke="currentColor" stroke-width="2"/><path d="M20 10 Q26 18 32 22 Q38 18 44 10 Z" fill="currentColor" opacity="0.3"/><path d="M20 70 L44 70 Q38 62 32 58 Q26 62 20 70 Z" fill="currentColor" opacity="0.3"/></svg>
+      </div>
+      <h1 class="section-title animate-fade-up animate-delay-1"><span class="text-gradient-gold">Shop</span> the Collection</h1>
+      <p class="text-muted animate-fade-up animate-delay-2" style="font-size:18px;max-width:500px;margin:0 auto">Faith-inspired activewear and accessories. Every piece designed with purpose.</p>
+      <div class="filter-tabs animate-fade-up animate-delay-3">
+        <button class="filter-tab active" onclick="filterProducts('all')">All Products</button>
+        <button class="filter-tab" onclick="filterProducts('activewear')">Activewear</button>
+        <button class="filter-tab" onclick="filterProducts('accessory')">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section>
+    <div class="container">
+      <div class="shop-grid">
+        <div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">👕</span><div class="product-tag"><span class="badge badge-gold">Bestseller</span></div><div class="product-price-tag glass-card">$45</div></div>
+      <div class="product-info">
+        <h4>Performance T-Shirt</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Breathable, moisture-wicking with subtle hourglass logo.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'tee-1')">S</button><button class="size-btn active" onclick="selectSize(this,'tee-1')">M</button><button class="size-btn" onclick="selectSize(this,'tee-1')">L</button><button class="size-btn" onclick="selectSize(this,'tee-1')">XL</button><button class="size-btn" onclick="selectSize(this,'tee-1')">XXL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('tee-1','Performance T-Shirt','45',this.dataset.size)">🛒 Add to Cart - $45</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">👕</span><div class="product-price-tag glass-card">$38</div></div>
+      <div class="product-info">
+        <h4>Faith Tank Top</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Lightweight tank with metallic gold accents.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'tank-1')">S</button><button class="size-btn active" onclick="selectSize(this,'tank-1')">M</button><button class="size-btn" onclick="selectSize(this,'tank-1')">L</button><button class="size-btn" onclick="selectSize(this,'tank-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('tank-1','Faith Tank Top','38',this.dataset.size)">🛒 Add to Cart - $38</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">✨</span><div class="product-tag"><span class="badge badge-gold">New</span></div><div class="product-price-tag glass-card">$65</div></div>
+      <div class="product-info">
+        <h4>Season Leggings</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Durable, flexible with seasonal-inspired patterns.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'leg-1')">XS</button><button class="size-btn active" onclick="selectSize(this,'leg-1')">S</button><button class="size-btn" onclick="selectSize(this,'leg-1')">M</button><button class="size-btn" onclick="selectSize(this,'leg-1')">L</button><button class="size-btn" onclick="selectSize(this,'leg-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="S" onclick="addToCart('leg-1','Season Leggings','65',this.dataset.size)">🛒 Add to Cart - $65</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">🏋</span><div class="product-price-tag glass-card">$42</div></div>
+      <div class="product-info">
+        <h4>Training Shorts</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Lightweight with hidden pocket and hourglass embroidery.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'short-1')">S</button><button class="size-btn active" onclick="selectSize(this,'short-1')">M</button><button class="size-btn" onclick="selectSize(this,'short-1')">L</button><button class="size-btn" onclick="selectSize(this,'short-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('short-1','Training Shorts','42',this.dataset.size)">🛒 Add to Cart - $42</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">🛍</span><div class="product-tag"><span class="badge badge-gold">Premium</span></div><div class="product-price-tag glass-card">$120</div></div>
+      <div class="product-info">
+        <h4>Appointed Tracksuit</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Coordinated set with metallic piping and hourglass logos.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'track-1')">S</button><button class="size-btn active" onclick="selectSize(this,'track-1')">M</button><button class="size-btn" onclick="selectSize(this,'track-1')">L</button><button class="size-btn" onclick="selectSize(this,'track-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('track-1','Appointed Tracksuit','120',this.dataset.size)">🛒 Add to Cart - $120</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">👕</span><div class="product-tag"><span class="badge badge-gold">Popular</span></div><div class="product-price-tag glass-card">$75</div></div>
+      <div class="product-info">
+        <h4>Faith in Every Season Hoodie</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Premium hoodie with tagline and motivational scripture.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'hoodie-1')">S</button><button class="size-btn active" onclick="selectSize(this,'hoodie-1')">M</button><button class="size-btn" onclick="selectSize(this,'hoodie-1')">L</button><button class="size-btn" onclick="selectSize(this,'hoodie-1')">XL</button><button class="size-btn" onclick="selectSize(this,'hoodie-1')">XXL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('hoodie-1','Faith in Every Season Hoodie','75',this.dataset.size)">🛒 Add to Cart - $75</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">👕</span><div class="product-price-tag glass-card">$60</div></div>
+      <div class="product-info">
+        <h4>Cross Crewneck</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Comfortable crewneck with embroidered cross.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'crew-1')">S</button><button class="size-btn active" onclick="selectSize(this,'crew-1')">M</button><button class="size-btn" onclick="selectSize(this,'crew-1')">L</button><button class="size-btn" onclick="selectSize(this,'crew-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('crew-1','Cross Crewneck','60',this.dataset.size)">🛒 Add to Cart - $60</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="activewear">
+      <div class="product-img"><span class="product-img-icon">💼</span><div class="product-price-tag glass-card">$55</div></div>
+      <div class="product-info">
+        <h4>Smart Casual Polo</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Sleek activewear polo for casual office environments.</p>
+        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Size</p><div class="size-selector"><button class="size-btn" onclick="selectSize(this,'polo-1')">S</button><button class="size-btn active" onclick="selectSize(this,'polo-1')">M</button><button class="size-btn" onclick="selectSize(this,'polo-1')">L</button><button class="size-btn" onclick="selectSize(this,'polo-1')">XL</button></div>
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="M" onclick="addToCart('polo-1','Smart Casual Polo','55',this.dataset.size)">🛒 Add to Cart - $55</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">💎</span><div class="product-price-tag glass-card">$18</div></div>
+      <div class="product-info">
+        <h4>Hourglass Keychain</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Hourglass-shaped, metallic gold finish.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('key-1','Hourglass Keychain','18',this.dataset.size)">🛒 Add to Cart - $18</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">💍</span><div class="product-tag"><span class="badge badge-gold">Bestseller</span></div><div class="product-price-tag glass-card">$35</div></div>
+      <div class="product-info">
+        <h4>Scripture Ring</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Minimalist band engraved with Ecclesiastes 3:1.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('ring-1','Scripture Ring','35',this.dataset.size)">🛒 Add to Cart - $35</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">🎒</span><div class="product-price-tag glass-card">$85</div></div>
+      <div class="product-info">
+        <h4>Appointed Gym Bag</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Premium bag with metallic embroidery.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('bag-1','Appointed Gym Bag','85',this.dataset.size)">🛒 Add to Cart - $85</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">🧢</span><div class="product-price-tag glass-card">$32</div></div>
+      <div class="product-info">
+        <h4>Faith Cap</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Structured cap with metallic hourglass patch.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('cap-1','Faith Cap','32',this.dataset.size)">🛒 Add to Cart - $32</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">🧢</span><div class="product-price-tag glass-card">$28</div></div>
+      <div class="product-info">
+        <h4>Season Beanie</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Soft knit beanie with metallic logo tag.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('beanie-1','Season Beanie','28',this.dataset.size)">🛒 Add to Cart - $28</button>
+      </div>
+    </div>
+<div class="shop-product-card glass-card scroll-reveal" data-category="accessory">
+      <div class="product-img"><span class="product-img-icon">🍶</span><div class="product-price-tag glass-card">$25</div></div>
+      <div class="product-info">
+        <h4>Appointed Water Bottle</h4>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Insulated steel bottle with faith motifs.</p>
+        
+        <button class="btn btn-gold add-to-cart-btn" style="width:100%;justify-content:center" data-size="" onclick="addToCart('bottle-1','Appointed Water Bottle','25',this.dataset.size)">🛒 Add to Cart - $25</button>
+      </div>
+    </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div style="text-align:center">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px">
+          <span class="text-gold"><svg width="20" height="28" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="0" width="48" height="4" rx="2" fill="currentColor"/><rect x="8" y="76" width="48" height="4" rx="2" fill="currentColor"/><path d="M12 4 L12 24 Q12 32 20 36 L28 40 L20 44 Q12 48 12 56 L12 76 L52 76 L52 56 Q52 48 44 44 L36 40 L44 36 Q52 32 52 24 L52 4 Z" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="32" y1="32" x2="32" y2="48" stroke="currentColor" stroke-width="2"/><line x1="26" y1="40" x2="38" y2="40" stroke="currentColor" stroke-width="2"/><path d="M20 10 Q26 18 32 22 Q38 18 44 10 Z" fill="currentColor" opacity="0.3"/><path d="M20 70 L44 70 Q38 62 32 58 Q26 62 20 70 Z" fill="currentColor" opacity="0.3"/></svg></span>
+          <span style="font-family:var(--font-serif);font-size:18px;font-weight:600;color:var(--gold)">APPOINTED</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);font-style:italic;font-family:var(--font-serif)">"There is a time for everything, and a season for every activity under the heavens." — Ecclesiastes 3:1</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:16px">© 2026 Appointed. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
